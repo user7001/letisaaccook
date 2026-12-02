@@ -69,7 +69,7 @@ h2 { font-size: clamp(2rem, 5.4vw, 4rem); line-height: 1; }
 figcaption { display: grid; margin-top: .5rem; }
 figcaption > span { color: var(--muted); font-size: 1rem; }
 .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .7rem; margin: 1.35rem 0 0; padding: 0; list-style: none; }
-.portfolio-grid a { display: flex; align-items: center; min-height: 56px; padding: .75rem 1rem; border: 1px solid var(--stroke); border-radius: 4px; text-decoration: none; }
+.portfolio-grid a { display: flex; align-items: center; min-height: 56px; padding: .75rem 1rem; border: 1px solid var(--stroke); border-radius: 4px; text-decoration: none; text-transform: uppercase; }
 .portfolio-grid a:hover { border-color: var(--text); text-decoration: underline; }
 .portfolio-links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 1rem 0 0; }
 .split { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }

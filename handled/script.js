@@ -18,14 +18,9 @@ const mode = document.querySelector("#order-mode");
 const button = document.querySelector("#submit-button");
 const feedback = document.querySelector("#feedback");
 const nextLink = document.querySelector("#next-link");
-const photoOptions = document.querySelector("#photo-options");
-
-for (const link of document.querySelectorAll(".photo-package")) {
-  const value = link.dataset.package;
-  const label = link.querySelector("strong").textContent;
-  const price = link.querySelector(".photo-package-price").textContent;
-  packages[value] = { label, price, photography: true };
-  photoOptions.append(new Option(`${label} · ${price}`, value));
+for (const option of document.querySelectorAll('#photo-options option[value^="photo-"]')) {
+  const [label, price] = option.label.split(" · ");
+  packages[option.value] = { label, price, photography: true };
 }
 
 let sending = false;

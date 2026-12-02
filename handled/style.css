@@ -75,11 +75,9 @@ figcaption > span { color: var(--muted); font-size: 1rem; }
 .split { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
 .split > div > p { margin-bottom: 0; }
 .photo-packages { margin: 1.75rem 0; padding: 0; list-style: none; border-top: 1px solid var(--stroke); }
-.photo-package { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding: .9rem .25rem; border-bottom: 1px solid var(--stroke); text-decoration: none; }
+.photo-package { display: block; padding: .9rem .25rem; border-bottom: 1px solid var(--stroke); text-decoration: none; }
 .photo-package strong { font-size: clamp(1.15rem, 2.7vw, 1.65rem); line-height: 1.15; text-transform: uppercase; }
 .photo-package:hover strong { text-decoration: underline; text-underline-offset: 4px; }
-.photo-package > :last-child { flex-shrink: 0; text-align: right; }
-.photo-package-price { font-size: clamp(1.25rem, 3vw, 1.8rem); font-weight: 800; white-space: nowrap; }
 .photo-package-detail { display: block; color: var(--muted); font-size: 1rem; }
 .photos img { width: 100%; height: clamp(165px, 29vw, 353px); object-fit: cover; border-radius: 5px; }
 .photos img:nth-child(2) { object-position: center 36%; }

@@ -4,12 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <title>Isaac Lee — Photography</title>
+  <title>LET ISAAC COOK — Photography &amp; Creative Services</title>
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; background: #000; }
     body { padding: 14px; color: #fff; }
     main { max-width: 1900px; margin: 0 auto; }
+    .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; max-width: 1900px; margin: 0 auto 16px; padding: 12px 0; border-bottom: 1px solid #404040; font: 700 1rem/1.2 Arial, sans-serif; }
+    .site-title { font-size: clamp(1.25rem, 4vw, 2rem); letter-spacing: -.045em; }
+    .site-header nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .site-header a { color: inherit; }
+    .site-header a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .site-header .handled { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #fff; border-radius: 4px; text-decoration: none; }
+    .site-header .handled:hover { background: #fff; color: #000; }
     .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
     .gallery img { display: block; width: 100%; height: auto; object-fit: contain; }
     @media (max-width: 760px) {
@@ -20,6 +27,13 @@
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <strong class="site-title">LET ISAAC COOK</strong>
+    <nav aria-label="LET ISAAC COOK">
+      <a href="https://user7001.github.io/isaac-lee-photography/">PHOTOGRAPHY PORTFOLIO</a>
+      <a class="handled" href="./handled/">HANDLED SERVICES</a>
+    </nav>
+  </header>
   <main aria-label="Photography portfolio">
     <section class="gallery" aria-label="Photography">
       <img src="./photos-new/01.jpg" alt="" loading="lazy" decoding="async">

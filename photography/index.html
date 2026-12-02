@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Selected photographs by Isaac Lee.">
+  <title>ISAAC LEE — Photography</title>
+  <style>
+    :root { color-scheme: dark; --black: #000; --white: #fff; --muted: #aaa; }
+    * { box-sizing: border-box; }
+    html { background: var(--black); scroll-behavior: smooth; }
+    body { margin: 0; color: var(--white); background: var(--black); font-family: Arial, Helvetica, sans-serif; }
+    header { max-width: 1600px; margin: 0 auto; padding: clamp(38px, 6vw, 88px) clamp(18px, 3vw, 48px) clamp(34px, 4vw, 58px); display: grid; justify-items: center; text-align: center; gap: 14px; }
+    h1 { margin: 0; color: #fff; font: 700 clamp(56px, 10vw, 138px)/.92 Arial, Helvetica, sans-serif; letter-spacing: -.055em; }
+    .intro { margin: 12px 0 0; color: #bbb; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+    .count { color: #888; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    main { max-width: 1600px; margin: 0 auto; padding: 0 clamp(14px, 2.5vw, 40px) 70px; }
+    .gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 26px); align-items: start; }
+    .photo { display: grid; place-items: center; width: 100%; height: clamp(250px, 30vw, 350px); margin: 0; padding: 0; border: 0; background: transparent; cursor: zoom-in; overflow: hidden; }
+    .photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    footer { max-width: 1900px; margin: 0 auto; padding: 20px clamp(18px, 3vw, 48px) 30px; display: flex; justify-content: space-between; color: #777; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    dialog { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 24px; border: 0; background: rgba(0,0,0,.97); color: #fff; }
+    dialog::backdrop { background: rgba(0,0,0,.97); }
+    .lightbox { position: relative; width: 100%; height: 100%; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; }
+    .lightbox img { max-width: min(92vw, 1500px); max-height: calc(100vh - 94px); object-fit: contain; }
+    .caption { padding-top: 14px; color: #c7c4be; font-size: 12px; letter-spacing: .08em; }
+    .close, .step { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; color: white; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(20,20,20,.35); font: 24px/1 Arial, sans-serif; cursor: pointer; }
+    .close { top: 12px; right: 12px; }
+    .step { top: 50%; transform: translateY(-50%); }
+    .previous { left: 12px; }
+    .next { right: 12px; }
+    @media (max-width: 1100px) { .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } .photo { height: clamp(230px, 34vw, 310px); } }
+    @media (max-width: 760px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } .photo { height: clamp(210px, 42vw, 290px); } }
+    @media (max-width: 520px) { header { padding-top: 38px; } .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .photo { height: clamp(220px, 68vw, 300px); } main { padding-inline: 12px; padding-bottom: 48px; } footer { padding-inline: 14px; } dialog { padding: 10px; } .lightbox img { max-width: 100%; max-height: calc(100vh - 72px); } .step { width: 38px; height: 38px; } .previous { left: 4px; } .next { right: 4px; } }
+    .site-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; max-width: 1600px; margin: 0 auto; padding: 12px clamp(14px, 2.5vw, 40px); font-size: 1rem; font-weight: 700; }
+    .site-nav a, .gallery-error a { color: #fff; }
+    .site-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .gallery-error { color: #bbb; text-align: center; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="LET ISAAC COOK">
+    <a href="../">LET ISAAC COOK</a>
+    <a href="../handled/#photography">PHOTOGRAPHY PACKAGES</a>
+  </nav>
+  <header>
+    <div><h1>ISAAC LEE</h1><p class="intro">Selected photography</p></div>
+  </header>
+  <main>
+    <section class="gallery" id="gallery" aria-label="Photography portfolio"></section>
+    <p class="gallery-error" id="gallery-error" hidden>The gallery is temporarily unavailable. <a href="https://user7001.github.io/isaac-lee-photography/">Open the photography portfolio</a>.</p>
+  </main>
+  <footer><span>ISAAC LEE</span><span>2015 — 2026</span></footer>
+  <dialog id="viewer" aria-label="Photo viewer">
+    <div class="lightbox">
+      <button class="close" aria-label="Close photo viewer">×</button>
+      <button class="step previous" aria-label="Previous photo">‹</button>
+      <img alt="">
+      <button class="step next" aria-label="Next photo">›</button>
+      <div class="caption" aria-live="polite"></div>
+    </div>
+  </dialog>
+  <script>
+    const gallery = document.querySelector('#gallery');
+    const viewer = document.querySelector('#viewer');
+    const viewerImage = viewer.querySelector('img');
+    const caption = viewer.querySelector('.caption');
+    let photos = [];
+    let active = 0;
+    fetch('./gallery.json', { cache: 'no-store' })
+      .then(response => {
+        if (!response.ok) throw new Error('Gallery request failed');
+        return response.json();
+      })
+      .then(items => {
+        photos = items;
+        photos.forEach((photo, index) => {
+          const button = document.createElement('button');
+          button.className = 'photo';
+          button.type = 'button';
+          button.setAttribute('aria-label', `Open photograph ${index + 1}`);
+          const image = document.createElement('img');
+          image.src = photo.src;
+          image.alt = `Photography ${index + 1}`;
+          image.loading = index < 5 ? 'eager' : 'lazy';
+          image.decoding = 'async';
+          button.append(image);
+          button.addEventListener('click', () => openPhoto(index));
+          gallery.append(button);
+        });
+      })
+      .catch(() => { document.querySelector('#gallery-error').hidden = false; });
+    function openPhoto(index) {
+      active = (index + photos.length) % photos.length;
+      viewerImage.src = photos[active].src;
+      viewerImage.alt = `Photography ${active + 1}`;
+      caption.textContent = `${photos[active].caption.replaceAll('.', ':')}  ·  ${String(active + 1).padStart(2, '0')} / ${photos.length}`;
+      if (!viewer.open) viewer.showModal();
+    }
+    viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+    viewer.querySelector('.previous').addEventListener('click', () => openPhoto(active - 1));
+    viewer.querySelector('.next').addEventListener('click', () => openPhoto(active + 1));
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+    document.addEventListener('keydown', event => {
+      if (!viewer.open) return;
+      if (event.key === 'ArrowLeft') openPhoto(active - 1);
+      if (event.key === 'ArrowRight') openPhoto(active + 1);
+    });
+  </script>
+</body>
+</html>

@@ -1,2 +1,12 @@
 [build]
   publish = "."
+
+[[redirects]]
+  from = "/photography/gallery.json"
+  to = "https://user7001.github.io/isaac-lee-photography/photos.json"
+  status = 200
+
+[[redirects]]
+  from = "/photography/photos/*"
+  to = "https://user7001.github.io/isaac-lee-photography/photos/:splat"
+  status = 200

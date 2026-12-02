@@ -32,8 +32,8 @@ function updateForm() {
   const photography = selected?.photography;
   detailsLabel.textContent = photography ? "Where and when is the shoot?" : "What’s it for?";
   details.placeholder = photography
-    ? "Share the location, preferred date, and type of shoot."
-    : "Tell me the occasion, date, and anything you want included.";
+    ? "SHARE THE LOCATION, PREFERRED DATE, AND TYPE OF SHOOT."
+    : "TELL ME THE OCCASION, DATE, AND ANYTHING YOU WANT INCLUDED.";
   button.textContent = !formEndpoint || (!photography && !selected?.checkout)
     ? "Prepare email inquiry"
     : photography ? "Request availability" : "Save details and continue";

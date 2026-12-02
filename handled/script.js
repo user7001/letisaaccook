@@ -4,7 +4,8 @@ const inquiryEmail = "itsisaaclee@gmail.com";
 // Set the public submission and checkout URLs to enable online ordering.
 const formEndpoint = "";
 const packages = {
-  invite: { label: "Custom Invite", price: "$30", turnaround: "24 hours", checkout: "" },
+  editing: { label: "Film, TV, or commercial editing", price: "Quote" },
+  social: { label: "Social media editing", price: "Quote" },
   event: { label: "Full Event Package", price: "$195", turnaround: "48 hours", checkout: "" },
   video: { label: "Photo Video Package", price: "$350", turnaround: "72 hours", checkout: "" },
   photo: { label: "Photography", price: "Quote", photography: true },

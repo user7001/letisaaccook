@@ -4,15 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Selected films, photography, music videos, and voice-over work by Isaac Lee.">
+  <meta name="description" content="Selected film, photography, music, design, and commercial work by Isaac Lee.">
   <title>LET ISAAC COOK</title>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
     body { margin: 0; background: #000; color: #fff; font: 1.125rem/1.5 Arial, sans-serif; text-transform: uppercase; }
-    main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding-block: clamp(1rem, 4vw, 3rem) clamp(3rem, 12vw, 9rem); }
-    h1 { margin: 0 0 clamp(2rem, 6vw, 4rem); }
-    h1 img { display: block; width: 70%; height: auto; margin-inline: auto; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(20rem, 38vw, 34rem); }
+    .hero-photo, .hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-photo { z-index: -2; display: block; object-fit: cover; object-position: 65% 42%; }
+    .hero::before { z-index: -1; content: ""; background: linear-gradient(0deg, #000, transparent 40%), linear-gradient(90deg, #000c, #0007 53%, transparent 78%); }
+    h1 { width: 70%; margin: 0; mix-blend-mode: screen; }
+    h1 img { display: block; width: 100%; height: auto; }
+    #selected-work { padding-block: clamp(1.25rem, 4vw, 3rem) clamp(3rem, 12vw, 9rem); }
     h2 { margin: 0 0 1rem; font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1; letter-spacing: -.035em; }
     nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     nav a { display: grid; align-content: start; gap: .5rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid #555; border-radius: 4px; color: #fff; text-decoration: none; }
@@ -20,21 +25,31 @@
     nav a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
     nav strong { font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.06; letter-spacing: -.04em; }
     nav span { color: #b8b8b8; }
-    @media (max-width: 720px) { nav { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      nav { grid-template-columns: 1fr; }
+      .hero { align-items: start; padding-top: 1rem; }
+      .hero::before { background: linear-gradient(0deg, #000, transparent 36%), linear-gradient(180deg, #000b, transparent 54%); }
+      h1 { margin-inline: auto; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1><img src="./let-isaac-cook-title.jpg" alt="LET ISAAC COOK" width="1352" height="579"></h1>
-    <section id="selected-work" aria-labelledby="selected-work-heading">
+    <header class="hero">
+      <img class="hero-photo" src="./homepage-banner.jpg" alt="" width="2048" height="1037" fetchpriority="high">
+      <div class="wrap">
+        <h1><img src="./let-isaac-cook-title.jpg" alt="LET ISAAC COOK" width="1352" height="579"></h1>
+      </div>
+    </header>
+    <section class="wrap" id="selected-work" aria-labelledby="selected-work-heading">
       <h2 id="selected-work-heading">SELECTED WORK</h2>
       <nav aria-label="Selected work">
         <a href="./films/">
           <strong>FILMS</strong>
-          <span>Trailers and social media content.</span>
+          <span>Trailers and film editing.</span>
         </a>
         <a href="./photography/">
-          <strong>ISAAC LEE PHOTOGRAPHY</strong>
+          <strong>PHOTOGRAPHY</strong>
           <span>Browse the photography portfolio.</span>
         </a>
         <a href="./music-videos/">
@@ -44,6 +59,26 @@
         <a href="./voice-over/">
           <strong>VOICE-OVER</strong>
           <span>Remember Me Here and more voice-over work.</span>
+        </a>
+        <a href="./music/">
+          <strong>MUSIC</strong>
+          <span>Original music.</span>
+        </a>
+        <a href="./soundtrack/">
+          <strong>SOUNDTRACK</strong>
+          <span>Music for film and video.</span>
+        </a>
+        <a href="./graphic-design/">
+          <strong>GRAPHIC DESIGN</strong>
+          <span>Posters, pitch decks, and graphics.</span>
+        </a>
+        <a href="./corporate-commercial/">
+          <strong>CORPORATE/COMMERCIAL</strong>
+          <span>Brand and commercial video.</span>
+        </a>
+        <a href="./social-media-content/">
+          <strong>SOCIAL MEDIA CONTENT</strong>
+          <span>Social media projects and short-form video.</span>
         </a>
       </nav>
     </section>

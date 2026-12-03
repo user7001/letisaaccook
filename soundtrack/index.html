@@ -11,10 +11,11 @@
     body { text-align: center; --work-contact-width: 13rem; }
     .spotify-feature { width: min(100%, 520px); margin: 0 auto 1.5rem; }
     .spotify-feature .section-head { justify-content: center; }
-    #spotify-track { text-align: center; }
-    .spotify-feature label { display: block; margin-bottom: .35rem; font-size: 1rem; }
-    #spotify-track { width: 100%; min-height: 44px; margin-bottom: .75rem; padding: .6rem; border: 1px solid #555; border-radius: 4px; background: #111; color: #fff; font: 700 1rem/1.3 Arial, sans-serif; }
     #spotify-player { display: block; width: 100%; border: 0; border-radius: 12px; background: #121212; }
+    .soundtrack-list { display: grid; gap: 2px; list-style: none; padding: 6px; margin: .75rem 0 0; border: 1px solid #333; border-radius: 8px; background: #121212; }
+    .soundtrack-list button { width: 100%; min-height: 36px; padding: .45rem .75rem; border: 0; border-radius: 4px; background: transparent; color: #eee; font: 700 .8125rem/1.3 Arial, sans-serif; cursor: pointer; }
+    .soundtrack-list button:hover, .soundtrack-list button:focus-visible { background: #262626; }
+    .soundtrack-list [aria-current="true"] { background: #24211d; color: #ffbf78; }
   </style>
 </head>
 <body class="work-page">
@@ -27,42 +28,46 @@
       <div class="section-head">
         <a href="https://open.spotify.com/artist/4Gho39KUTLWnxRhQQ3tbvS">ISAAC LEE ON SPOTIFY</a>
       </div>
-      <label for="spotify-track">SELECT A TRACK</label>
-      <select id="spotify-track">
-        <option value="7vc5kdsWPhemuqlHZLYaBH">AMANTE</option>
-        <option value="4XrdfYdGSuRLAtKfbGxIEH">TO FEEL AGAIN</option>
-        <option value="3Lui2AdJ1fL2qK8Suon3RM">MY HEART CAN'T TAKE MUCH MORE</option>
-        <option value="5qTCD15SWMeTKeNrQodeB1">LEAVING SILVER LAKE</option>
-        <option value="5HNFS2yggin0Rj49GA1kSV">MI ODIO PER AVERTI FERITO</option>
-        <option value="4TrSwQ1sbVYzonGMcb1YUD">AMORE MIO</option>
-        <option value="2P3w9bG3nuPDFhfYmthwN3">LIKE FLYING</option>
-        <option value="23mLQKXirnr4OBmzhQ3H0W">BACK ON THE PORCH IN NO TIME</option>
-        <option value="5NMqpVtxPXW1Ey5vyhHo46">WAVES</option>
-        <option value="5tZi9wMvlwMc71tyUySV0m">SOMETIMES I FEEL LIKE NEMO</option>
-        <option value="6Z4O8I7tbuLQBJ4W5mSzRS">BLU</option>
-        <option value="1TK5w06CtC0JWaw8pmvOIA">JACK AND AVA'S THEME</option>
-        <option value="1OVkUcrheggxUGsmog2qdj">FIVE WEEK LOVE</option>
-        <option value="42sCSfzF6RgvHlZkS5HEQF">EL ALMA DE LA SED</option>
-        <option value="1fWjuqL_wmU-6QS-A3XY8BakYz17Ta2C7" data-source="drive">COOPER MEETS JOANNE</option>
-        <option value="1VcZvHYvc3BuwvKKhhP-ODh5C0mmkpjdZ" data-source="drive">ARK ENCOUNTER</option>
-        <option value="1MvBK6ACpQww4wcj9N7HUyjhuhfx_eX45" data-source="drive">CREATION</option>
-      </select>
       <iframe id="spotify-player" title="AMANTE on Spotify" src="https://open.spotify.com/embed/track/7vc5kdsWPhemuqlHZLYaBH?theme=0" height="152" allow="encrypted-media"></iframe>
+      <ul class="soundtrack-list" aria-label="Soundtrack tracks">
+        <li><button type="button" data-track="7vc5kdsWPhemuqlHZLYaBH" aria-current="true">AMANTE</button></li>
+        <li><button type="button" data-track="4XrdfYdGSuRLAtKfbGxIEH">TO FEEL AGAIN</button></li>
+        <li><button type="button" data-track="3Lui2AdJ1fL2qK8Suon3RM">MY HEART CAN'T TAKE MUCH MORE</button></li>
+        <li><button type="button" data-track="5qTCD15SWMeTKeNrQodeB1">LEAVING SILVER LAKE</button></li>
+        <li><button type="button" data-track="5HNFS2yggin0Rj49GA1kSV">MI ODIO PER AVERTI FERITO</button></li>
+        <li><button type="button" data-track="4TrSwQ1sbVYzonGMcb1YUD">AMORE MIO</button></li>
+        <li><button type="button" data-track="2P3w9bG3nuPDFhfYmthwN3">LIKE FLYING</button></li>
+        <li><button type="button" data-track="23mLQKXirnr4OBmzhQ3H0W">BACK ON THE PORCH IN NO TIME</button></li>
+        <li><button type="button" data-track="5NMqpVtxPXW1Ey5vyhHo46">WAVES</button></li>
+        <li><button type="button" data-track="5tZi9wMvlwMc71tyUySV0m">SOMETIMES I FEEL LIKE NEMO</button></li>
+        <li><button type="button" data-track="6Z4O8I7tbuLQBJ4W5mSzRS">BLU</button></li>
+        <li><button type="button" data-track="1TK5w06CtC0JWaw8pmvOIA">JACK AND AVA'S THEME</button></li>
+        <li><button type="button" data-track="1OVkUcrheggxUGsmog2qdj">FIVE WEEK LOVE</button></li>
+        <li><button type="button" data-track="42sCSfzF6RgvHlZkS5HEQF">EL ALMA DE LA SED</button></li>
+        <li><button type="button" data-track="1fWjuqL_wmU-6QS-A3XY8BakYz17Ta2C7" data-source="drive">COOPER MEETS JOANNE</button></li>
+        <li><button type="button" data-track="1VcZvHYvc3BuwvKKhhP-ODh5C0mmkpjdZ" data-source="drive">ARK ENCOUNTER</button></li>
+        <li><button type="button" data-track="1MvBK6ACpQww4wcj9N7HUyjhuhfx_eX45" data-source="drive">CREATION</button></li>
+      </ul>
     </section>
   </main>
   <footer class="work-contact">
     <a href="mailto:itsisaaclee@gmail.com?subject=SOUNDTRACK%20INQUIRY"><span>EMAIL ISAAC</span></a>
   </footer>
   <script>
-    const spotifyTrack = document.querySelector('#spotify-track');
-    const spotifyPlayer = document.querySelector('#spotify-player');
-    spotifyTrack.addEventListener('change', () => {
-      const track = spotifyTrack.selectedOptions[0];
+    const list = document.querySelector('.soundtrack-list');
+    const player = document.querySelector('#spotify-player');
+    let selected = list.querySelector('[aria-current="true"]');
+    list.addEventListener('click', event => {
+      const track = event.target.closest('button[data-track]');
+      if (!track || track === selected) return;
+      selected.removeAttribute('aria-current');
+      track.setAttribute('aria-current', 'true');
+      selected = track;
       const isDrive = track.dataset.source === 'drive';
-      spotifyPlayer.title = track.textContent + (isDrive ? ' audio player' : ' on Spotify');
-      spotifyPlayer.src = isDrive
-        ? 'https://drive.google.com/file/d/' + track.value + '/preview'
-        : 'https://open.spotify.com/embed/track/' + track.value + '?theme=0';
+      player.title = track.textContent + (isDrive ? ' audio player' : ' on Spotify');
+      player.src = isDrive
+        ? 'https://drive.google.com/file/d/' + track.dataset.track + '/preview'
+        : 'https://open.spotify.com/embed/track/' + track.dataset.track + '?theme=0';
     });
   </script>
 </body>

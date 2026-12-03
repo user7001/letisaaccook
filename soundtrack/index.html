@@ -7,6 +7,10 @@
   <title>SOUNDTRACK</title>
   <link rel="stylesheet" href="../work.css">
   <style>
+    .spotify-feature { margin: 0 0 clamp(2rem, 6vw, 3.5rem); }
+    .spotify-feature label { display: block; margin-bottom: .35rem; font-size: 1rem; }
+    #spotify-track { width: 100%; min-height: 44px; margin-bottom: .75rem; padding: .6rem; border: 1px solid #555; border-radius: 4px; background: #111; color: #fff; font: 700 1rem/1.3 Arial, sans-serif; }
+    #spotify-player { display: block; width: 100%; border: 0; border-radius: 12px; background: #121212; }
     .soundtrack-player { margin: 0 0 2rem; }
     #current-track { margin-bottom: .75rem; overflow-wrap: anywhere; }
     #audio-player { display: block; width: 100%; height: 140px; border: 1px solid #444; border-radius: 4px; background: #161616; }
@@ -23,6 +27,30 @@
   </header>
   <main class="wrap">
     <h1>SOUNDTRACK</h1>
+    <section class="feature spotify-feature" aria-labelledby="spotify-heading">
+      <div class="section-head">
+        <h2 id="spotify-heading">ON SPOTIFY</h2>
+        <a href="https://open.spotify.com/artist/4Gho39KUTLWnxRhQQ3tbvS">ISAAC LEE ON SPOTIFY</a>
+      </div>
+      <label for="spotify-track">SELECT A TRACK</label>
+      <select id="spotify-track">
+        <option value="7vc5kdsWPhemuqlHZLYaBH">AMANTE</option>
+        <option value="4XrdfYdGSuRLAtKfbGxIEH">TO FEEL AGAIN</option>
+        <option value="3Lui2AdJ1fL2qK8Suon3RM">MY HEART CAN'T TAKE MUCH MORE</option>
+        <option value="5qTCD15SWMeTKeNrQodeB1">LEAVING SILVER LAKE</option>
+        <option value="5HNFS2yggin0Rj49GA1kSV">MI ODIO PER AVERTI FERITO</option>
+        <option value="4TrSwQ1sbVYzonGMcb1YUD">AMORE MIO</option>
+        <option value="2P3w9bG3nuPDFhfYmthwN3">LIKE FLYING</option>
+        <option value="23mLQKXirnr4OBmzhQ3H0W">BACK ON THE PORCH IN NO TIME</option>
+        <option value="5NMqpVtxPXW1Ey5vyhHo46">WAVES</option>
+        <option value="5tZi9wMvlwMc71tyUySV0m">SOMETIMES I FEEL LIKE NEMO</option>
+        <option value="6Z4O8I7tbuLQBJ4W5mSzRS">BLU</option>
+        <option value="1TK5w06CtC0JWaw8pmvOIA">JACK AND AVA'S THEME</option>
+        <option value="1OVkUcrheggxUGsmog2qdj">FIVE WEEK LOVE</option>
+        <option value="42sCSfzF6RgvHlZkS5HEQF">EL ALMA DE LA SED</option>
+      </select>
+      <iframe id="spotify-player" title="AMANTE on Spotify" src="https://open.spotify.com/embed/track/7vc5kdsWPhemuqlHZLYaBH?theme=0" height="152" allow="encrypted-media"></iframe>
+    </section>
     <section class="feature soundtrack-player" aria-labelledby="current-track">
       <h2 id="current-track" aria-live="polite">AMANTE</h2>
       <iframe id="audio-player" title="AMANTE audio player" src="https://drive.google.com/file/d/1MQByeNMnOWPoU4VrqjkviXAofxGQn4ng/preview"></iframe>
@@ -49,6 +77,14 @@
     <a class="text-card feature" href="mailto:itsisaaclee@gmail.com?subject=SOUNDTRACK%20INQUIRY"><strong>EMAIL ISAAC</strong></a>
   </main>
   <script>
+    const spotifyTrack = document.querySelector('#spotify-track');
+    const spotifyPlayer = document.querySelector('#spotify-player');
+    spotifyTrack.addEventListener('change', () => {
+      const track = spotifyTrack.selectedOptions[0];
+      spotifyPlayer.title = track.textContent + ' on Spotify';
+      spotifyPlayer.src = 'https://open.spotify.com/embed/track/' + track.value + '?theme=0';
+    });
+
     const playlist = document.querySelector('.playlist');
     const player = document.querySelector('#audio-player');
     const trackName = document.querySelector('#current-track');

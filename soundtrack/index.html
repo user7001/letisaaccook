@@ -43,6 +43,9 @@
         <option value="1TK5w06CtC0JWaw8pmvOIA">JACK AND AVA'S THEME</option>
         <option value="1OVkUcrheggxUGsmog2qdj">FIVE WEEK LOVE</option>
         <option value="42sCSfzF6RgvHlZkS5HEQF">EL ALMA DE LA SED</option>
+        <option value="1fWjuqL_wmU-6QS-A3XY8BakYz17Ta2C7" data-source="drive">COOPER MEETS JOANNE</option>
+        <option value="1VcZvHYvc3BuwvKKhhP-ODh5C0mmkpjdZ" data-source="drive">ARK ENCOUNTER</option>
+        <option value="1MvBK6ACpQww4wcj9N7HUyjhuhfx_eX45" data-source="drive">CREATION</option>
       </select>
       <iframe id="spotify-player" title="AMANTE on Spotify" src="https://open.spotify.com/embed/track/7vc5kdsWPhemuqlHZLYaBH?theme=0" height="152" allow="encrypted-media"></iframe>
     </section>
@@ -53,8 +56,11 @@
     const spotifyPlayer = document.querySelector('#spotify-player');
     spotifyTrack.addEventListener('change', () => {
       const track = spotifyTrack.selectedOptions[0];
-      spotifyPlayer.title = track.textContent + ' on Spotify';
-      spotifyPlayer.src = 'https://open.spotify.com/embed/track/' + track.value + '?theme=0';
+      const isDrive = track.dataset.source === 'drive';
+      spotifyPlayer.title = track.textContent + (isDrive ? ' audio player' : ' on Spotify');
+      spotifyPlayer.src = isDrive
+        ? 'https://drive.google.com/file/d/' + track.value + '/preview'
+        : 'https://open.spotify.com/embed/track/' + track.value + '?theme=0';
     });
   </script>
 </body>

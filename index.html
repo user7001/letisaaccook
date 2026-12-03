@@ -12,20 +12,9 @@
     body { margin: 0; background: #000; color: #fff; font: 1.125rem/1.5 Arial, sans-serif; text-transform: uppercase; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
     .hero { --hero-scale: .65; position: relative; isolation: isolate; display: grid; align-items: center; overflow: hidden; min-height: clamp(20rem, 38vw, 34rem); }
-    .hero-photo {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 65% 42%;
-      transform-origin: 65% 42%;
-      transform: translateX(clamp(1rem, 4vw, 3.5rem)) scale(var(--hero-scale));
-      mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
-        linear-gradient(to bottom, transparent, #000 12%, #000 68%, transparent);
-      mask-composite: intersect;
-    }
+    .hero-photo, .hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-photo { z-index: -2; display: block; object-fit: cover; object-position: 65% 42%; transform: translateX(clamp(1rem, 4vw, 3.5rem)); mask-image: linear-gradient(to right, transparent, #000 6%); }
+    .hero::before { z-index: -1; content: ""; background: linear-gradient(0deg, #000, transparent 40%); }
     h1 { width: calc(min(70%, 47vw) * var(--hero-scale)); margin: 0 auto; mix-blend-mode: screen; }
     h1 img { display: block; width: 100%; height: auto; }
     #selected-work {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Isaac Lee’s films, photography, and HANDLED creative services.">
+  <meta name="description" content="Selected films, photography, music videos, and voice-over work by Isaac Lee.">
   <title>LET ISAAC COOK</title>
   <style>
     :root { color-scheme: dark; }
@@ -12,7 +12,8 @@
     body { margin: 0; background: #000; color: #fff; font: 1.125rem/1.5 Arial, sans-serif; text-transform: uppercase; }
     main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding-block: clamp(3rem, 12vw, 9rem); }
     h1 { margin: 0 0 clamp(2rem, 6vw, 4rem); font-size: clamp(3rem, 11vw, 8rem); line-height: .91; letter-spacing: -.065em; }
-    nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1; letter-spacing: -.035em; }
+    nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     nav a { display: grid; align-content: start; gap: .5rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid #555; border-radius: 4px; color: #fff; text-decoration: none; }
     nav a:hover { border-color: #fff; }
     nav a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
@@ -24,20 +25,27 @@
 <body>
   <main>
     <h1>LET ISAAC COOK</h1>
-    <nav aria-label="Explore LET ISAAC COOK">
-      <a href="./handled/">
-        <strong>HANDLED</strong>
-        <span>Editing, photography, event packages, and photo videos.</span>
-      </a>
-      <a href="./photography/">
-        <strong>ISAAC LEE PHOTOGRAPHY</strong>
-        <span>Browse the photography portfolio.</span>
-      </a>
-      <a href="./films/">
-        <strong>FILMS</strong>
-        <span>Trailers and social media content.</span>
-      </a>
-    </nav>
+    <section id="selected-work" aria-labelledby="selected-work-heading">
+      <h2 id="selected-work-heading">SELECTED WORK</h2>
+      <nav aria-label="Selected work">
+        <a href="./films/">
+          <strong>FILMS</strong>
+          <span>Trailers and social media content.</span>
+        </a>
+        <a href="./photography/">
+          <strong>ISAAC LEE PHOTOGRAPHY</strong>
+          <span>Browse the photography portfolio.</span>
+        </a>
+        <a href="./music-videos/">
+          <strong>MUSIC VIDEOS</strong>
+          <span>Music videos and behind-the-scenes work.</span>
+        </a>
+        <a href="./voice-over/">
+          <strong>VOICE-OVER</strong>
+          <span>Remember Me Here and more voice-over work.</span>
+        </a>
+      </nav>
+    </section>
   </main>
 </body>
 </html>

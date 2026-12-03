@@ -6,6 +6,16 @@
   <meta name="theme-color" content="#000000">
   <title>MUSIC</title>
   <link rel="stylesheet" href="../work.css">
+  <style>
+    .music-spotify { width: min(100%, 880px); margin: 0 0 2rem; }
+    .playlist-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 1.5fr); align-items: center; gap: 1rem; }
+    .playlist-layout img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .playlist-layout iframe { display: block; width: 100%; border: 0; border-radius: 12px; background: #121212; }
+    @media (max-width: 640px) {
+      .playlist-layout { grid-template-columns: minmax(0, 1fr); }
+      .playlist-layout img { width: min(100%, 360px); }
+    }
+  </style>
 </head>
 <body>
   <header class="wrap">
@@ -13,6 +23,16 @@
   </header>
   <main class="wrap">
     <h1>MUSIC</h1>
+    <section class="music-spotify" aria-labelledby="playlist-heading">
+      <div class="section-head">
+        <h2 id="playlist-heading">SONGS I MADE THAT I LOVE</h2>
+        <a href="https://open.spotify.com/playlist/5I4YShmKrP4x6eDJ6LsACW">OPEN IN SPOTIFY</a>
+      </div>
+      <div class="playlist-layout">
+        <img src="./spotify-playlist-artwork.png" alt="Four-photo collage of Isaac Lee" width="505" height="499">
+        <iframe title="Songs I Made That I Love on Spotify" src="https://open.spotify.com/embed/playlist/5I4YShmKrP4x6eDJ6LsACW?theme=0" height="352" allow="autoplay; encrypted-media"></iframe>
+      </div>
+    </section>
     <a class="text-card feature" href="mailto:itsisaaclee@gmail.com?subject=MUSIC%20INQUIRY"><strong>EMAIL ISAAC</strong></a>
   </main>
 </body>

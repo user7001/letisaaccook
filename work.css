@@ -9,7 +9,7 @@ header a { display: inline-flex; align-items: center; min-height: 44px; font-wei
 header a:hover { text-decoration: underline; text-underline-offset: 4px; }
 main { padding-block: clamp(2.75rem, 8vw, 6.5rem); }
 h1, h2 { margin: 0; line-height: .98; letter-spacing: -.05em; }
-h1 { margin-bottom: clamp(1.5rem, 5vw, 3.25rem); font-size: clamp(2.85rem, 10vw, 7.5rem); }
+h1 { margin-bottom: clamp(1.5rem, 5vw, 3.25rem); font-size: calc(clamp(2.85rem, 10vw, 7.5rem) * .75); }
 h2 { font-size: clamp(1.45rem, 3vw, 2.25rem); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .grid > li { min-width: 0; }

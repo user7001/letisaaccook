@@ -6,18 +6,18 @@
   <meta name="theme-color" content="#000000">
   <title>SOUNDTRACK</title>
   <link rel="stylesheet" href="../work.css">
+  <link rel="stylesheet" href="../work-contact.css">
   <style>
-    body { text-align: center; }
+    body { text-align: center; --work-contact-width: 13rem; }
     .spotify-feature { width: min(100%, 520px); margin: 0 auto 1.5rem; }
     .spotify-feature .section-head { justify-content: center; }
     #spotify-track { text-align: center; }
-    .soundtrack-contact { width: min(100%, 520px); margin-inline: auto; justify-content: center; }
     .spotify-feature label { display: block; margin-bottom: .35rem; font-size: 1rem; }
     #spotify-track { width: 100%; min-height: 44px; margin-bottom: .75rem; padding: .6rem; border: 1px solid #555; border-radius: 4px; background: #111; color: #fff; font: 700 1rem/1.3 Arial, sans-serif; }
     #spotify-player { display: block; width: 100%; border: 0; border-radius: 12px; background: #121212; }
   </style>
 </head>
-<body>
+<body class="work-page">
   <header class="wrap">
     <a href="../">HOME</a>
   </header>
@@ -49,8 +49,10 @@
       </select>
       <iframe id="spotify-player" title="AMANTE on Spotify" src="https://open.spotify.com/embed/track/7vc5kdsWPhemuqlHZLYaBH?theme=0" height="152" allow="encrypted-media"></iframe>
     </section>
-    <a class="text-card soundtrack-contact" href="mailto:itsisaaclee@gmail.com?subject=SOUNDTRACK%20INQUIRY"><strong>EMAIL ISAAC</strong></a>
   </main>
+  <footer class="work-contact">
+    <a href="mailto:itsisaaclee@gmail.com?subject=SOUNDTRACK%20INQUIRY"><span>EMAIL ISAAC</span></a>
+  </footer>
   <script>
     const spotifyTrack = document.querySelector('#spotify-track');
     const spotifyPlayer = document.querySelector('#spotify-player');

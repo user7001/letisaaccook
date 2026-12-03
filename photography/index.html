@@ -6,16 +6,17 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Selected photographs by Isaac Lee.">
   <title>ISAAC LEE — Photography</title>
+  <link rel="stylesheet" href="../work-contact.css">
   <style>
     :root { color-scheme: dark; --black: #000; --white: #fff; --muted: #aaa; }
     * { box-sizing: border-box; }
     html { background: var(--black); scroll-behavior: smooth; }
     body { margin: 0; color: var(--white); background: var(--black); font-family: Arial, Helvetica, sans-serif; text-transform: uppercase; }
     header { max-width: 1600px; margin: 0 auto; padding: clamp(38px, 6vw, 88px) clamp(18px, 3vw, 48px) clamp(34px, 4vw, 58px); display: grid; justify-items: center; text-align: center; gap: 14px; }
-    h1 { margin: 0; color: #fff; font: 700 clamp(56px, 10vw, 138px)/.92 Arial, Helvetica, sans-serif; letter-spacing: -.055em; }
+    h1 { margin: 0; color: #fff; font: 700 calc(clamp(56px, 10vw, 138px) * .75)/.92 Arial, Helvetica, sans-serif; letter-spacing: -.055em; }
     .intro { margin: 12px 0 0; color: #bbb; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
     .count { color: #888; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
-    main { max-width: 1600px; margin: 0 auto; padding: 0 clamp(14px, 2.5vw, 40px) 70px; }
+    main { width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 clamp(14px, 2.5vw, 40px) 70px; }
     .gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 26px); align-items: start; }
     .photo { display: grid; place-items: center; width: 100%; height: clamp(250px, 30vw, 350px); margin: 0; padding: 0; border: 0; background: transparent; cursor: zoom-in; overflow: hidden; }
     .photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -45,10 +46,9 @@
     footer { gap: 1rem; }
   </style>
 </head>
-<body>
+<body class="work-page">
   <nav class="site-nav" aria-label="Site navigation">
     <a href="../">HOME</a>
-    <a href="mailto:itsisaaclee@gmail.com">PHOTOGRAPHY INQUIRIES</a>
   </nav>
   <header>
     <div><h1>ISAAC LEE</h1><p class="intro">Selected photography</p></div>
@@ -57,6 +57,9 @@
     <section class="gallery" id="gallery" aria-label="Photography portfolio"></section>
     <p class="gallery-error" id="gallery-error" hidden>The gallery is temporarily unavailable. <a href="https://user7001.github.io/isaac-lee-photography/">Open the photography portfolio</a>.</p>
   </main>
+  <div class="work-contact">
+    <a href="mailto:itsisaaclee@gmail.com"><span>EMAIL ISAAC</span></a>
+  </div>
   <footer><span>ISAAC LEE</span><span>2015 — 2026</span></footer>
   <dialog id="viewer" aria-label="Photo viewer">
     <div class="lightbox">

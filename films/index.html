@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Films and post-production work edited by Isaac Lee.">
   <title>FILMS</title>
+  <link rel="stylesheet" href="../work-contact.css">
   <style>
     :root { color-scheme: dark; }
     *, *::before, *::after { box-sizing: border-box; }
@@ -17,7 +18,7 @@
     header a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.125rem; font-weight: 800; text-decoration: none; }
     header a:hover { text-decoration: underline; text-underline-offset: 4px; }
     main { padding-block: clamp(2.75rem, 8vw, 6.5rem); }
-    h1 { margin: 0; font-size: clamp(4rem, 14vw, 10rem); line-height: .9; letter-spacing: -.07em; }
+    h1 { margin: 0; font-size: calc(clamp(4rem, 14vw, 10rem) * .75); line-height: .9; letter-spacing: -.07em; }
     .subtitle { max-width: 56ch; margin: 1.25rem 0 0; color: #ccc; font-size: clamp(.875rem, 1.55vw, 1.125rem); font-weight: 700; line-height: 1.35; }
     .trailer-section { margin-top: clamp(2rem, 6vw, 4.5rem); }
     h2 { margin: 0 0 .85rem; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.05; letter-spacing: -.04em; }
@@ -31,7 +32,7 @@
     .subtitle { margin-inline: auto; }
   </style>
 </head>
-<body>
+<body class="work-page">
   <header class="wrap">
     <a href="../">HOME</a>
   </header>
@@ -60,5 +61,8 @@
       <a class="all-trailers" href="https://youtube.com/playlist?list=PLLDehdQpgnnI&amp;si=UO_gXzEi-_DDMg1y">VIEW ALL TRAILERS</a>
     </section>
   </main>
+  <footer class="work-contact">
+    <a href="mailto:itsisaaclee@gmail.com?subject=FILM%20INQUIRY"><span>EMAIL ISAAC</span></a>
+  </footer>
 </body>
 </html>
